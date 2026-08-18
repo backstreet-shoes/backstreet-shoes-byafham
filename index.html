@@ -396,3 +396,53 @@
   </script>
 </body>
     </html>
+const products = [
+  // Adidas
+  { name: "Adidas Ultraboost 5.0", brand: "adidas", category: "sports", price: 12999, image: "IMAGE_URL_HERE" },
+  { name: "Adidas Originals Gazelle", brand: "adidas", category: "sneakers", price: 8999, image: "IMAGE_URL_HERE" },
+  
+  // Puma
+  { name: "Puma Nitro Running Shoes", brand: "puma", category: "sports", price: 4999, image: "IMAGE_URL_HERE" },
+  { name: "Puma Suede Classic", brand: "puma", category: "sneakers", price: 3500, image: "IMAGE_URL_HERE" },
+
+  // Skechers
+  { name: "Skechers Go Walk 6", brand: "skechers", category: "sports", price: 5499, image: "IMAGE_URL_HERE" },
+
+  // Budget Shoes (Under ₹999)
+  { name: "Street Lite Casual Canvas", brand: "budget", category: "under999", price: 399, image: "IMAGE_URL_HERE" },
+  { name: "Urban Street Classic Kicks", brand: "budget", category: "under999", price: 799, image: "IMAGE_URL_HERE" }
+
+  // ഇതുപോലെ 100 എണ്ണം വരെ ലിസ്റ്റ് ആഡ് ചെയ്യാം...
+];
+// പ്രോഡക്റ്റുകൾ കാണിക്കാനുള്ള ഫംഗ്ഷൻ
+function displayProducts(items) {
+  const container = document.getElementById("product-grid");
+  container.innerHTML = ""; // പഴയ പ്രോഡക്‌ടുകൾ ക്ലിയർ ചെയ്യും
+
+  items.forEach(product => {
+    container.innerHTML += `
+      <div class="product-card">
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p class="price">₹${product.price}</p>
+        <button class="whatsapp-btn">Order on WhatsApp</button>
+      </div>
+    `;
+  });
+}
+
+// സെർച്ച് ചെയ്യുമ്പോൾ ഫിൽട്ടർ ചെയ്യാൻ
+document.getElementById("searchInput").addEventListener("keyup", (e) => {
+  const searchTerm = e.target.value.toLowerCase();
+  
+  const filtered = products.filter(product => 
+    product.name.toLowerCase().includes(searchTerm) || 
+    product.brand.toLowerCase().includes(searchTerm) ||
+    product.category.toLowerCase().includes(searchTerm)
+  );
+
+  displayProducts(filtered);
+});
+
+// തുടക്കത്തിൽ 100 പ്രോഡക്‌ടും കാണിക്കാൻ
+displayProducts(products);
