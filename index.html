@@ -395,54 +395,105 @@
     renderProducts(products);
   </script>
 </body>
-    </html>
-const products = [
-  // Adidas
-  { name: "Adidas Ultraboost 5.0", brand: "adidas", category: "sports", price: 12999, image: "IMAGE_URL_HERE" },
-  { name: "Adidas Originals Gazelle", brand: "adidas", category: "sneakers", price: 8999, image: "IMAGE_URL_HERE" },
-  
-  // Puma
-  { name: "Puma Nitro Running Shoes", brand: "puma", category: "sports", price: 4999, image: "IMAGE_URL_HERE" },
-  { name: "Puma Suede Classic", brand: "puma", category: "sneakers", price: 3500, image: "IMAGE_URL_HERE" },
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backstreet Shoes</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background-color: #f1f2f6; }
+    header { background-color: #2874f0; color: white; padding: 15px; text-align: center; sticky: top; }
+    .search-box { width: 80%; padding: 10px; margin-top: 10px; border-radius: 5px; border: none; font-size: 16px; }
+    .container { display: flex; flex-wrap: wrap; justify-content: center; padding: 15px; }
+    .product-card { background: white; margin: 10px; width: 160px; padding: 10px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .product-card img { width: 100%; height: 140px; object-fit: cover; border-radius: 5px; }
+    .product-title { font-size: 14px; font-weight: bold; margin: 8px 0; height: 35px; overflow: hidden; }
+    .price { color: #388e3c; font-size: 16px; font-weight: bold; }
+    .wa-btn { background-color: #25d366; color: white; border: none; padding: 8px; width: 100%; border-radius: 5px; margin-top: 8px; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
 
-  // Skechers
-  { name: "Skechers Go Walk 6", brand: "skechers", category: "sports", price: 5499, image: "IMAGE_URL_HERE" },
+<header>
+  <h2>Backstreet Shoes</h2>
+  <input type="text" id="searchInput" class="search-box" placeholder="Search Puma, Adidas, Skechers, Under 999...">
+</header>
 
-  // Budget Shoes (Under ₹999)
-  { name: "Street Lite Casual Canvas", brand: "budget", category: "under999", price: 399, image: "IMAGE_URL_HERE" },
-  { name: "Urban Street Classic Kicks", brand: "budget", category: "under999", price: 799, image: "IMAGE_URL_HERE" }
+<div class="container" id="productContainer"></div>
 
-  // ഇതുപോലെ 100 എണ്ണം വരെ ലിസ്റ്റ് ആഡ് ചെയ്യാം...
+<script>
+// 100 Products Data Generator
+const brands = ["Adidas", "Puma", "Nike", "Skechers", "Converse"];
+const categories = ["sports", "sneakers", "casual"];
+const images = [
+  "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+  "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a",
+  "https://images.unsplash.com/photo-1608231387042-66d1773070a5",
+  "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2"
 ];
-// പ്രോഡക്റ്റുകൾ കാണിക്കാനുള്ള ഫംഗ്ഷൻ
-function displayProducts(items) {
-  const container = document.getElementById("product-grid");
-  container.innerHTML = ""; // പഴയ പ്രോഡക്‌ടുകൾ ക്ലിയർ ചെയ്യും
 
-  items.forEach(product => {
+let products = [];
+
+// Generate 70 Brand Shoes
+for (let i = 1; i <= 70; i++) {
+  let brand = brands[i % brands.length];
+  products.push({
+    name: `${brand} ${categories[i % 3].toUpperCase()} Edition ${i}`,
+    brand: brand.toLowerCase(),
+    category: categories[i % 3],
+    price: Math.floor(Math.random() * 5000) + 1500,
+    image: images[i % images.length]
+  });
+}
+
+// Generate 30 Budget Shoes (Under ₹999)
+for (let i = 1; i <= 30; i++) {
+  products.push({
+    name: `Budget Street Kicks Vol ${i}`,
+    brand: "budget",
+    category: "under999",
+    price: Math.floor(Math.random() * 500) + 399,
+    image: images[i % images.length]
+  });
+}
+
+// Function to Display Products
+function renderProducts(items) {
+  const container = document.getElementById("productContainer");
+  container.innerHTML = "";
+  if (items.length === 0) {
+    container.innerHTML = "<p>No products found!</p>";
+    return;
+  }
+  items.forEach(p => {
     container.innerHTML += `
       <div class="product-card">
-        <img src="${product.image}" alt="${product.name}">
-        <h3>${product.name}</h3>
-        <p class="price">₹${product.price}</p>
-        <button class="whatsapp-btn">Order on WhatsApp</button>
+        <img src="${p.image}" alt="${p.name}">
+        <div class="product-title">${p.name}</div>
+        <div class="price">₹${p.price}</div>
+        <button class="wa-btn" onclick="window.open('https://wa.me/910000000000?text=I%20want%20to%20buy%20${encodeURIComponent(p.name)}')">Order on WhatsApp</button>
       </div>
     `;
   });
 }
 
-// സെർച്ച് ചെയ്യുമ്പോൾ ഫിൽട്ടർ ചെയ്യാൻ
-document.getElementById("searchInput").addEventListener("keyup", (e) => {
-  const searchTerm = e.target.value.toLowerCase();
-  
-  const filtered = products.filter(product => 
-    product.name.toLowerCase().includes(searchTerm) || 
-    product.brand.toLowerCase().includes(searchTerm) ||
-    product.category.toLowerCase().includes(searchTerm)
+// Search Logic
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  const query = e.target.value.toLowerCase().trim();
+  const filtered = products.filter(p => 
+    p.name.toLowerCase().includes(query) || 
+    p.brand.includes(query) ||
+    p.category.includes(query) ||
+    (query.includes("999") && p.price <= 999)
   );
-
-  displayProducts(filtered);
+  renderProducts(filtered);
 });
 
-// തുടക്കത്തിൽ 100 പ്രോഡക്‌ടും കാണിക്കാൻ
-displayProducts(products);
+// Initial Render
+renderProducts(products);
+</script>
+
+</body>
+</html>
